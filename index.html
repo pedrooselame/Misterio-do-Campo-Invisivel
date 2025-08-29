@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Mistério do Campo Invisível</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #e6e6e6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #4a90e2;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.3);
+        }
+
+        .game-header h1 {
+            font-size: 2.5rem;
+            color: #4a90e2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        .game-header .subtitle {
+            font-size: 1.1rem;
+            color: #a0a0a0;
+            font-style: italic;
+        }
+
+        .story-display {
+            background: rgba(0,0,0,0.4);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 5px solid #4a90e2;
+            min-height: 200px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .character-speech {
+            background: rgba(74, 144, 226, 0.1);
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #4a90e2;
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option-button {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-align: left;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 10px rgba(74, 144, 226, 0.3);
+        }
+
+        .option-button:hover {
+            background: linear-gradient(135deg, #357abd, #2c5f9a);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.5);
+            border-color: #a0c4ff;
+        }
+
+        .option-button:active {
+            transform: translateY(0);
+        }
+
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-item {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #4a90e2;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            color: #4a90e2;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 4px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4a90e2, #7bb3ff);
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+
+        .experiment-visual {
+            background: rgba(0,0,0,0.2);
+            border: 2px dashed #4a90e2;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 3rem;
+            color: #4a90e2;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spark-effect {
+            animation: spark 2s infinite;
+        }
+
+        @keyframes spark {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.3; }
+        }
+
+        .electric-field {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(74, 144, 226, 0.1) 10px,
+                rgba(74, 144, 226, 0.1) 20px
+            );
+            animation: field-flow 3s linear infinite;
+        }
+
+        @keyframes field-flow {
+            0% { transform: translateX(-20px) translateY(-20px); }
+            100% { transform: translateX(20px) translateY(20px); }
+        }
+
+        .concept-highlight {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd700;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .historical-quote {
+            background: rgba(139, 69, 19, 0.2);
+            border-left: 4px solid #daa520;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-style: italic;
+            color: #daa520;
+        }
+
+        .restart-button {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px auto;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .restart-button:hover {
+            background: linear-gradient(135deg, #c82333, #b21e2f);
+            transform: translateY(-1px);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="game-header">
+            <h1>O Mistério do Campo Invisível</h1>
+            <div class="subtitle">Uma Aventura Científica pelos Fundamentos do Eletromagnetismo</div>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-item">
+                <div class="stat-label">Conhecimento Científico</div>
+                <div class="stat-value" id="knowledge">0/100</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="knowledge-bar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Compreensão de Campo</div>
+                <div class="stat-value" id="field-understanding">0/100</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="field-bar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Conexões Históricas</div>
+                <div class="stat-value" id="historical-connections">0/100</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="historical-bar" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-display" id="story-display">
+            <div class="story-text fade-in" id="story-text">
+                Carregando a aventura...
+            </div>
+        </div>
+
+        <div class="options-container" id="options-container">
+        </div>
+
+        <button class="restart-button" id="restart-button" onclick="restartGame()" style="display: none;">
+            🔄 Reiniciar Aventura
+        </button>
+    </div>
+
+    <script>
+        // Estado do jogo
+        let gameState = {
+            currentScene: 'intro',
+            knowledge: 0,
+            fieldUnderstanding: 0,
+            historicalConnections: 0,
+            experimentsCompleted: [],
+            concepts: new Set(),
+            choices: []
+        };
+
+        // Cenas do jogo
+        const scenes = {
+            intro: {
+                text: `<div class="fade-in">
+                    <p>Bem-vindo ao século XIX, jovem cientista!</p>
+                    
+                    <p>Você acaba de ingressar na prestigiosa Royal Institution em Londres, onde grandes mentes como <strong>Michael Faraday</strong> e <strong>James Clerk Maxwell</strong> revolucionaram nossa compreensão da natureza.</p>
+                    
+                    <p>Um mistério intriga a comunidade científica: <em>Como explicar as forças elétricas e magnéticas que agem à distância?</em> Alguns cientistas defendem a <strong>ação direta à distância</strong>, enquanto outros, como Faraday, propõem algo revolucionário - a existência de <strong>campos invisíveis</strong> permeando o espaço.</p>
+                    
+                    <div class="concept-highlight">
+                        💡 CONCEITO CHAVE: Campo Elétrico - Uma região do espaço onde cargas elétricas experimentam forças
+                    </div>
+                    
+                    <p>Sua missão é desvendar este mistério através de experimentos históricos e descobrir a verdadeira natureza dos campos eletromagnéticos.</p>
+                </div>`,
+                options: [
+                    { text: "🔬 Começar pela Garrafa de Leyden - investigar eletricidade estática", action: () => goToScene('leyden_intro'), knowledge: 5 },
+                    { text: "🔋 Começar pela Pilha de Volta - investigar corrente elétrica", action: () => goToScene('volta_intro'), knowledge: 5 },
+                    { text: "📚 Estudar primeiro as teorias de Maxwell e Heaviside", action: () => goToScene('theory_intro'), historical: 10 }
+                ]
+            },
+
+            leyden_intro: {
+                text: `<div class="fade-in">
+                    <p>Você se encontra no laboratório diante de uma <strong>Garrafa de Leyden</strong> - o primeiro capacitor da história!</p>
+                    
+                    <div class="experiment-visual">
+                        <div class="electric-field"></div>
+                        <span class="spark-effect">⚡🏺⚡</span>
+                    </div>
+                    
+                    <p>Este dispositivo, inventado em 1745, pode armazenar grandes quantidades de carga elétrica. Mas <em>como</em> a eletricidade fica "presa" no vidro? E por que senti uma descarga quando toquei nela?</p>
+                    
+                    <div class="character-speech">
+                        <strong>Assistente do Laboratório:</strong> "Cuidado! Essa garrafa está carregada. Alguns cientistas acreditam que a eletricidade fica armazenada no vidro como um fluido. Outros dizem que há algo mais sutil acontecendo..."
+                    </div>
+                    
+                    <div class="concept-highlight">
+                        💡 OBSERVAÇÃO: A carga parece estar concentrada nas superfícies, não no vidro!
+                    </div>
+                </div>`,
+                options: [
+                    { text: "🔍 Investigar como a carga se distribui na garrafa", action: () => goToScene('leyden_investigation'), knowledge: 10, field: 15 },
+                    { text: "⚡ Testar o que acontece quando aproximo outros objetos", action: () => goToScene('leyden_field_test'), field: 10, knowledge: 5 },
+                    { text: "🤔 Questionar se existe algo invisível ao redor da garrafa", action: () => goToScene('field_hypothesis'), field: 20, historical: 5 }
+                ]
+            },
+
+            leyden_investigation: {
+                text: `<div class="fade-in">
+                    <p>Você realiza uma série de experimentos cuidadosos com a Garrafa de Leyden...</p>
+                    
+                    <div class="experiment-visual">
+                        🔬 ⚡ 📏 ⚡ 🔬
+                    </div>
+                    
+                    <p><strong>Suas descobertas:</strong></p>
+                    <ul>
+                        <li>A carga se acumula nas superfícies interna e externa da garrafa</li>
+                        <li>A quantidade de carga é a mesma em ambas as superfícies, mas com sinais opostos</li>
+                        <li>Se você remove o vidro mas mantém as placas separadas, a capacidade diminui drasticamente</li>
+                        <li>Objetos próximos são atraídos mesmo sem tocar a garrafa</li>
+                    </ul>
+                    
+                    <div class="historical-quote">
+                        "Como pode um objeto exercer força sobre outro sem tocá-lo? Deve haver algo mediando esta interação..." - Reflexão de um jovem cientista
+                    </div>
+                    
+                    <div class="concept-highlight">
+                        💡 INSIGHT: O espaço ao redor da garrafa não está "vazio" - algo nele transmite a força elétrica!
+                    </div>
+                </div>`,
+                options: [
+                    { text: "🌐 Propor que existe um 'campo elétrico' ao redor das cargas", action: () => goToScene('field_concept'), field: 25, knowledge: 15 },
+                    { text: "🔄 Comparar com o experimento da Pilha de Volta", action: () => goToScene('volta_intro'), knowledge: 10 },
+                    { text: "📖 Consultar os escritos de Maxwell sobre linhas de força", action: () => goToScene('maxwell_lines'), historical: 15, field: 10 }
+                ]
+            },
+
+            volta_intro: {
+                text: `<div class="fade-in">
+                    <p>Você agora examina uma réplica da famosa <strong>Pilha de Volta</strong> de 1800 - a primeira bateria da história!</p>
+                    
+                    <div class="experiment-visual">
+                        <span class="spark-effect">🔋➡️💡⬅️🔋</span>
+                    </div>
+                    
+                    <p>Discos alternados de cobre e zinco, separados por papéis embebidos em salmoura, criam uma corrente elétrica contínua. Diferente da Garrafa de Leyden, aqui a eletricidade <em>flui</em>!</p>
+                    
+                    <div class="character-speech">
+                        <strong>Volta (em suas memórias):</strong> "Descobri que posso produzir eletricidade continuamente, não apenas armazená-la. Mas que força misteriosa impele as cargas através dos fios?"
+                    </div>
+                    
+                    <p>Você conecta um fio à pilha e observa que ele deflexiona uma bússola próxima. <em>Eletricidade produz magnetismo!</em></p>
+                    
+                    <div class="concept-highlight">
+                        💡 DESCOBERTA: Corrente elétrica cria efeitos magnéticos - os fenômenos estão conectados!
+                    </div>
+                </div>`,
+                options: [
+                    { text: "🧲 Investigar como a corrente afeta bússolas ao redor", action: () => goToScene('current_magnetic_field'), field: 20, knowledge: 15 },
+                    { text: "🔬 Estudar como a força elétrica impulsiona as cargas", action: () => goToScene('field_concept'), field: 15, knowledge: 10 },
+                    { text: "🤝 Conectar os dois experimentos - Leyden e Volta", action: () => goToScene('final_synthesis'), knowledge: 20, field: 15 }
+                ]
+            },
+
+            current_magnetic_field: {
+                text: `<div class="fade-in">
+                    <p>Você mapeia cuidadosamente como a bússola se comporta ao redor do fio conduzindo corrente...</p>
+                    
+                    <div class="experiment-visual">
+                        <div class="electric-field"></div>
+                        🧲 ↗️ 🔋 ↙️ 🧲<br>
+                        ↖️ &nbsp;&nbsp;&nbsp; 💡 &nbsp;&nbsp;&nbsp; ↘️<br>
+                        🧲 ↙️ ⚡ ↗️ 🧲
+                    </div>
+                    
+                    <p><strong>Padrão descoberto:</strong> As bússolas formam círculos concêntricos ao redor do fio! O campo magnético não "aponta" para o fio, mas <em>circunda</em> ele.</p>
+                    
+                    <div class="historical-quote">
+                        <strong>Hans Christian Oersted (1820):</strong> "A corrente elétrica exerce uma ação sobre a agulha magnética... esta ação forma uma espécie de vórtice ao redor do fio."
+                    </div>
+                    
+                    <p>Você percebe algo fundamental: assim como a Garrafa de Leyden cria um campo elétrico no espaço ao redor, a corrente elétrica cria um <strong>campo magnético</strong> que preenche o espaço circundante!</p>
+                    
+                    <div class="concept-highlight">
+                        💡 REVELAÇÃO: Campos elétricos e magnéticos são manifestações de algo mais profundo - o campo eletromagnético!
+                    </div>
+                </div>`,
+                options: [
+                    { text: "🌊 Propor que campos são ondulações no espaço", action: () => goToScene('fields_as_waves'), field: 30, knowledge: 20 },
+                    { text: "📐 Tentar visualizar as linhas de força de Faraday", action: () => goToScene('field_concept'), field: 25, historical: 20 },
+                    { text: "🤔 Questionar a natureza da 'ação à distância'", action: () => goToScene('action_distance_debate'), historical: 25, field: 15 }
+                ]
+            },
+
+            field_concept: {
+                text: `<div class="fade-in">
+                    <p>Você formula uma hipótese revolucionária baseada em suas observações...</p>
+                    
+                    <div class="concept-highlight">
+                        💡 SUA HIPÓTESE: "O espaço ao redor de cargas elétricas é modificado de alguma forma. Esta modificação - que chamo de 'campo elétrico' - é o que transmite as forças elétricas."
+                    </div>
+                    
+                    <p>Esta ideia ecoa o pensamento de <strong>Michael Faraday</strong>, que imaginou o espaço preenchido por <strong>"linhas de força"</strong> invisíveis.</p>
+                    
+                    <div class="historical-quote">
+                        <strong>Faraday:</strong> "Vejo linhas de força atravessando todo o espaço onde os matemáticos veem centros de força de atração à distância: vejo um meio onde eles não veem mais que forças."
+                    </div>
+                    
+                    <div class="experiment-visual">
+                        <div class="electric-field"></div>
+                        <span>🎯⚡〰️〰️〰️⚡🎯</span>
+                    </div>
+                    
+                    <p>Mas você enfrenta resistência... Muitos cientistas preferem a ideia mais "simples" de <strong>ação direta à distância</strong>.</p>
+                    
+                    <div class="character-speech">
+                        <strong>Crítico Cético:</strong> "Por que inventar esta entidade fantasmagórica chamada 'campo'? Newton mostrou que a gravidade age diretamente à distância. Por que a eletricidade seria diferente?"
+                    </div>
+                </div>`,
+                options: [
+                    { text: "⚡ Demonstrar que campos podem armazenar energia", action: () => goToScene('field_evidence'), field: 25, knowledge: 20 },
+                    { text: "📚 Citar Newton sobre a impossibilidade de ação à distância", action: () => goToScene('newton_quote'), historical: 30, knowledge: 15 },
+                    { text: "🔬 Propor experimentos para detectar o campo diretamente", action: () => goToScene('field_mapping'), field: 20, knowledge: 25 }
+                ]
+            },
+
+            action_distance_debate: {
+                text: `<div class="fade-in">
+                    <p>Você mergulha no grande debate científico do século XIX...</p>
+                    
+                    <div class="historical-quote">
+                        <strong>Newton a Bentley:</strong> "É inconcebível que a matéria bruta inanimada possa, sem a intermediação de algo que não seja material, agir e afetar outra porção de matéria sem contato mútuo... é para mim um absurdo tão grande que acredito que nenhum homem que tenha competência em questões filosóficas possa aceitar."
+                    </div>
+                    
+                    <p>Até mesmo Newton, o criador da lei da gravitação universal, rejeitava a ideia de ação direta à distância!</p>
+                    
+                    <div class="character-speech">
+                        <strong>Maxwell:</strong> "Quando observamos um corpo atuando à distância sobre outro, antes de supormos que esta ação é direta e imediata, geralmente nos perguntamos se há qualquer conexão material entre os dois corpos."
+                    </div>
+                    
+                    <p>Você percebe que seus experimentos com a Garrafa de Leyden e a Pilha de Volta oferecem evidências para esta questão fundamental!</p>
+                    
+                    <div class="concept-highlight">
+                        💡 CONEXÃO: Seus experimentos mostram que "algo" preenche o espaço e medeia as interações elétricas e magnéticas!
+                    </div>
+                </div>`,
+                options: [
+                    { text: "🌐 Argumentar que campos são a solução para o dilema de Newton", action: () => goToScene('field_concept'), field: 35, historical: 25 },
+                    { text: "⚔️ Explorar o conflito entre visões de mundo científicas", action: () => goToScene('theory_intro'), historical: 30, knowledge: 15 },
+                    { text: "🔮 Especular sobre misticismo e interpretações equivocadas", action: () => goToScene('mysticism_warning'), historical: 20, knowledge: 10 }
+                ]
+            },
+
+            newton_quote: {
+                text: `<div class="fade-in">
+                    <p>Você apresenta a surpreendente citação de Newton para defender a teoria de campos...</p>
+                    
+                    <div class="historical-quote">
+                        <strong>Sua argumentação:</strong> "O próprio Newton considerava a ação à distância um 'absurdo'! Ele sabia que devia existir algum mecanismo intermediário. Os campos elétricos e magnéticos que observamos são precisamente este mecanismo!"
+                    </div>
+                    
+                    <p>A revelação causa impacto. Muitos cientistas assumiam que Newton defendia a ação direta à distância, mas suas próprias palavras mostram o contrário.</p>
+                    
+                    <div class="character-speech">
+                        <strong>Colega Cientista:</strong> "Fascinante! Se Newton mesmo rejeitava a ação à distância, então nossa busca por um meio intermediário é realmente necessária. Seus experimentos com eletricidade podem estar revelando a natureza deste meio..."
+                    </div>
+                    
+                    <p>Você conecta isso com suas observações experimentais:</p>
+                    
+                    <ul>
+                        <li><strong>Garrafa de Leyden:</strong> A força elétrica atravessa o espaço gradualmente</li>
+                        <li><strong>Pilha de Volta:</strong> O campo magnético se estende pelo espaço em padrões definidos</li>
+                        <li><strong>Conclusão:</strong> Os campos são o "algo não material" que Newton intuiu!</li>
+                    </ul>
+                </div>`,
+                options: [
+                    { text: "⚡ Demonstrar que campos transportam energia e momento", action: () => goToScene('field_energy'), field: 30, knowledge: 25 },
+                    { text: "🌊 Propor que campos podem se propagar como ondas", action: () => goToScene('field_waves'), field: 35, knowledge: 30 },
+                    { text: "🎯 Concluir a investigação com uma síntese final", action: () => goToScene('final_synthesis'), field: 25, knowledge: 20, historical: 20 }
+                ]
+            },
+
+            field_waves: {
+                text: `<div class="fade-in">
+                    <p>Sua intuição mais ousada surge: <em>E se os campos pudessem se propagar pelo espaço como ondas?</em></p>
+                    
+                    <div class="experiment-visual">
+                        <span class="spark-effect">〰️⚡〰️⚡〰️⚡〰️</span>
+                        <div class="electric-field"></div>
+                    </div>
+                    
+                    <p>Você imagina: uma carga elétrica oscilando criaria ondulações no campo elétrico, que por sua vez criariam ondulações no campo magnético, propagando-se pelo espaço...</p>
+                    
+                    <div class="concept-highlight">
+                        💡 PREVISÃO OUSADA: Campos eletromagnéticos podem formar ondas que se propagam à velocidade da luz!
+                    </div>
+                    
+                    <div class="historical-quote">
+                        <strong>Maxwell (futuro):</strong> "As ondas eletromagnéticas se propagam no espaço com a velocidade da luz, sugerindo que a própria luz é um fenômeno eletromagnético!"
+                    </div>
+                    
+                    <p>Esta ideia revolucionária conecta eletricidade, magnetismo e até mesmo a luz em um único fenômeno unificado!</p>
+                    
+                    <div class="character-speech">
+                        <strong>Você reflete:</strong> "Se esta teoria estiver correta, então nossos simples experimentos com garrafas e pilhas nos levaram à descoberta da natureza fundamental da realidade física!"
+                    </div>
+                </div>`,
+                options: [
+                    { text: "🌟 Contemplar as implicações tecnológicas futuras", action: () => goToScene('future_technology'), knowledge: 30, field: 20 },
+                    { text: "🎭 Reconhecer o potencial para interpretações místicas", action: () => goToScene('mysticism_warning'), historical: 25, knowledge: 15 },
+                    { text: "🏆 Chegar à conclusão triunfante da investigação", action: () => goToScene('triumphant_conclusion'), field: 40, knowledge: 35, historical: 30 }
+                ]
+            },
+
+            future_technology: {
+                text: `<div class="fade-in">
+                    <p>Você contempla as implicações de sua descoberta para o futuro da humanidade...</p>
+                    
+                    <div class="concept-highlight">
+                        💡 VISÃO PROFÉTICA: "Se pudéssemos controlar estas ondas eletromagnéticas, que maravilhas tecnológicas não poderíamos criar?"
+                    </div>
+                    
+                    <p><strong>Suas especulações incluem:</strong></p>
+                    <ul>
+                        <li>Comunicação instantânea através de grandes distâncias</li>
+                        <li>Transmissão de energia sem fios</li>
+                        <li>Dispositivos que capturem e manipulem estas ondas</li>
+                        <li>Novos tipos de iluminação baseados em campos elétricos</li>
+                        <li>Máquinas que funcionem com esta "força invisível"</li>
+                    </ul>
+                    
+                    <div class="experiment-visual">
+                        📡 🌊 ⚡ 🌊 💻 🌊 ⚡ 🌊 📱
+                    </div>
+                    
+                    <div class="historical-quote">
+                        <strong>Reflexão:</strong> "Nossos experimentos simples com a Garrafa de Leyden e a Pilha de Volta podem ter revelado a chave para tecnologias inimagináveis!"
+                    </div>
+                    
+                    <p>Você percebe que está vivenciando um momento histórico - a transição de uma visão mecânica do mundo para uma visão baseada em campos e energia.</p>
+                    
+                    <div class="character-speech">
+                        <strong>Sua conclusão:</strong> "Os campos não são apenas conceitos abstratos - eles são tão reais quanto a matéria sólida. Na verdade, podem ser mais fundamentais que a própria matéria!"
+                    </div>
+                </div>`,
+                options: [
+                    { text: "⚠️ Refletir sobre os perigos de interpretações equivocadas", action: () => goToScene('mysticism_warning'), historical: 25, knowledge: 15 },
+                    { text: "🎯 Concluir com uma síntese final de toda a investigação", action: () => goToScene('final_synthesis'), field: 30, knowledge: 25, historical: 25 },
+                    { text: "🏛️ Apresentar suas descobertas à Royal Institution", action: () => goToScene('victory'), field: 25, knowledge: 30, historical: 20 }
+                ]
+            },
+
+            mysticism_warning: {
+                text: `<div class="fade-in">
+                    <p>Você reflete sobre como conceitos científicos podem ser distorcidos...</p>
+                    
+                    <div class="concept-highlight">
+                        ⚠️ ALERTA: Campos invisíveis podem facilmente ser confundidos com forças "sobrenaturais"!
+                    </div>
+                    
+                    <p><strong>Você identifica os riscos:</strong></p>
+                    <ul>
+                        <li><strong>"Energia vital"</strong> - Confundir campos eletromagnéticos com forças místicas</li>
+                        <li><strong>"Ação à distância mágica"</strong> - Usar a ciência para validar crenças paranormais</li>
+                        <li><strong>"Campos de consciência"</strong> - Extrapolar além do que a evidência suporta</li>
+                    </ul>
+                    
+                    <div class="historical-quote">
+                        <strong>Palavras-chave perigosas:</strong> "Invisível", "ação à distância", "força", "energia", "campo" - podem ser apropriadas por charlatães!
+                    </div>
+                    
+                    <p>Você lembra das palavras de Maxwell e Heaviside sobre a importância da precisão matemática e experimental.</p>
+                    
+                    <div class="character-speech">
+                        <strong>Sua reflexão:</strong> "A verdadeira ciência exige evidências mensuráveis, não apenas analogias poéticas. Devemos ser claros sobre o que sabemos e o que ainda é especulação."
+                    </div>
+                    
+                    <div class="experiment-visual">
+                        🔬 ≠ 🔮
+                    </div>
+                    
+                    <div class="concept-highlight">
+                        💡 PRINCÍPIO: Campos eletromagnéticos são fenômenos físicos precisos, governados por leis matemáticas - não forças místicas!
+                    </div>
+                </div>`,
+                options: [
+                    { text: "📊 Enfatizar a importância da quantificação matemática", action: () => goToScene('concept_review'), knowledge: 20, historical: 15 },
+                    { text: "🎯 Sintetizar todas as descobertas da investigação", action: () => goToScene('final_synthesis'), field: 25, knowledge: 20, historical: 30 },
+                    { text: "🏆 Concluir triunfantemente a aventura científica", action: () => goToScene('triumphant_conclusion'), field: 35, knowledge: 30, historical: 25 }
+                ]
+            },
+
+            final_synthesis: {
+                text: `<div class="fade-in">
+                    <p><strong>🎓 SÍNTESE FINAL DA INVESTIGAÇÃO</strong></p>
+                    
+                    <p>Após sua jornada através dos experimentos históricos e debates científicos, você chegou a compreensões profundas:</p>
+                    
+                    <div class="concept-highlight">
+                        💡 CONEXÕES EXPERIMENTAIS:
+                        <br>• <strong>Garrafa de Leyden:</strong> Revelou que cargas criam campos elétricos no espaço
+                        <br>• <strong>Pilha de Volta:</strong> Mostrou que correntes criam campos magnéticos
+                        <br>• <strong>Unificação:</strong> Ambos são aspectos do mesmo fenômeno eletromagnético
+                    </div>
+                    
+                    <div class="historical-quote">
+                        <strong>Debate Histórico Resolvido:</strong> A questão "ação à distância vs. ação mediada" foi resolvida em favor dos campos - estruturas físicas reais que permeiam o espaço e transmitem forças.
+                    </div>
+                    
+                    <p><strong>Quão "real" são os campos?</strong></p>
+                    <ul>
+                        <li>🏭 <strong>Tecnologicamente:</strong> Motores, geradores, rádio, TV, celulares - toda nossa civilização depende deles</li>
+                        <li>⚡ <strong>Energeticamente:</strong> Campos armazenam e transportam energia mensurável</li>
+                        <li>🌊 <strong>Fisicamente:</strong> Propagam-se como ondas à velocidade da luz</li>
+                        <li>🧮 <strong>Matematicamente:</strong> Obedecem leis precisas (equações de Maxwell)</li>
+                    </ul>
+                    
+                    <div class="experiment-visual">
+                        <div class="electric-field"></div>
+                        <span class="spark-effect">🔬⚡🧲⚡🔬</span>
+                    </div>
+                    
+                    <p><strong>Sua conclusão magistral:</strong></p>
+                    <div class="character-speech">
+                        "Os campos eletromagnéticos são tão reais quanto qualquer objeto material. Na verdade, como revelaram nossos simples experimentos do século XIX, eles podem ser ainda mais fundamentais - pois é através deles que toda matéria interage!"
+                    </div>
+                </div>`,
+                options: [
+                    { text: "🏆 Celebrar o triunfo da investigação científica", action: () => goToScene('victory'), field: 20, knowledge: 25, historical: 15 },
+                    { text: "🔄 Recomeçar a aventura com novo conhecimento", action: () => restartGame() },
+                    { text: "📚 Refletir sobre as lições aprendidas", action: () => goToScene('concept_review'), knowledge: 15, historical: 20 }
+                ]
+            },
+
+            victory: {
+                text: `<div class="fade-in">
+                    <p><strong>🏆 PARABÉNS, JOVEM CIENTISTA!</strong></p>
+                    
+                    <div class="experiment-visual">
+                        <span class="spark-effect">🎉⚡🧠⚡🎉</span>
+                    </div>
+                    
+                    <p>Você completou uma jornada extraordinária através da história da ciência, conectando:</p>
+                    
+                    <div class="concept-highlight">
+                        ✅ <strong>Experimentos Históricos:</strong> Garrafa de Leyden e Pilha de Volta
+                        <br>✅ <strong>Debates Teóricos:</strong> Maxwell, Heaviside, Newton sobre ação à distância
+                        <br>✅ <strong>Conceitos Fundamentais:</strong> Natureza e realidade dos campos eletromagnéticos
+                        <br>✅ <strong>Implicações Modernas:</strong> Base de toda nossa tecnologia atual
+                        <br>✅ <strong>Pensamento Crítico:</strong> Distinção entre ciência e misticismo
+                    </div>
+                    
+                    <div class="historical-quote">
+                        <strong>Legado de sua investigação:</strong> "Você seguiu os passos dos grandes cientistas, usando experimentos simples para revelar verdades profundas sobre a natureza da realidade física!"
+                    </div>
+                    
+                    <p><strong>Conhecimentos conquistados:</strong></p>
+                    <ul>
+                        <li>Os campos eletromagnéticos são estruturas físicas reais</li>
+                        <li>Eles resolvem o dilema filosófico da ação à distância</li>
+                        <li>São a base de toda tecnologia moderna</li>
+                        <li>Devem ser compreendidos cientificamente, não misticamente</li>
+                        <li>A ciência avança através de experimentos e teorias conectadas</li>
+                    </ul>
+                    
+                    <div class="character-speech">
+                        <strong>Reflexão final:</strong> "Da simples observação de cargas elétricas à compreensão fundamental da natureza - esta é a magia da verdadeira investigação científica!"
+                    </div>
+                    
+                    <p>🎓 <strong>Missão cumprida com distinção!</strong></p>
+                </div>`,
+                options: [
+                    { text: "🔄 Iniciar uma nova investigação científica", action: () => restartGame() },
+                    { text: "📖 Revisar os conceitos aprendidos", action: () => goToScene('concept_review'), knowledge: 10, historical: 10 }
+                ]
+            },
+
+            concept_review: {
+                text: `<div class="fade-in">
+                    <p><strong>📚 REVISÃO DE CONCEITOS FUNDAMENTAIS</strong></p>
+                    
+                    <div class="concept-highlight">
+                        💡 <strong>CAMPO ELÉTRICO:</strong> Região do espaço onde cargas elétricas experimentam forças. É uma propriedade física real do espaço, não uma abstração matemática.
+                    </div>
+                    
+                    <div class="concept-highlight">
+                        🧲 <strong>CAMPO MAGNÉTICO:</strong> Região do espaço onde correntes elétricas e ímãs experimentam forças. Forma padrões circulares ao redor de correntes.
+                    </div>
+                    
+                    <div class="concept-highlight">
+                        ⚡ <strong>ELETROMAGNETISMO:</strong> Unificação dos fenômenos elétricos e magnéticos em uma única teoria. Campos elétricos variáveis criam campos magnéticos e vice-versa.
+                    </div>
+                    
+                    <div class="concept-highlight">
+                        🌊 <strong>ONDAS ELETROMAGNÉTICAS:</strong> Perturbações nos campos que se propagam pelo espaço à velocidade da luz. Incluem luz visível, rádio, microondas, raios-X.
+                    </div>
+                    
+                    <div class="historical-quote">
+                        <strong>Experimentos Chave:</strong>
+                        <br>• <strong>Garrafa de Leyden (1745):</strong> Primeiro capacitor, demonstrou armazenamento de campo elétrico
+                        <br>• <strong>Pilha de Volta (1800):</strong> Primeira bateria, revelou conexão entre eletricidade e magnetismo
+                    </div>
+                    
+                    <div class="concept-highlight">
+                        ⚠️ <strong>DISTINÇÃO IMPORTANTE:</strong> Campos eletromagnéticos são fenômenos físicos precisos, governados por leis matemáticas - não devem ser confundidos com conceitos místicos ou pseudocientíficos.
+                    </div>
+                    
+                    <p><strong>Aplicações modernas:</strong> Motores elétricos, geradores, rádio, televisão, telefones celulares, WiFi, fornos microondas, medicina por ressonância magnética - toda nossa civilização tecnológica!</p>
+                </div>`,
+                options: [
+                    { text: "🔄 Explorar a aventura novamente com nova perspectiva", action: () => restartGame() },
+                    { text: "🏆 Finalizar com satisfação pela jornada completa", action: () => goToScene('final_satisfaction'), knowledge: 5, historical: 5 }
+                ]
+            },
+            theory_intro: {
+                text: `<div class="fade-in">
+                    <p>Você decide começar pelos fundamentos teóricos, mergulhando nos escritos de <strong>Maxwell</strong> e <strong>Heaviside</strong>...</p>
+                    
+                    <div class="historical-quote">
+                        <strong>Maxwell:</strong> "Faraday, por exemplo, com seus olhos da mente, via linhas de força atravessando todo o espaço onde os matemáticos viam centros de força de atração à distância: Faraday via um meio onde eles não viam mais que forças."
+                    </div>
+                    
+                    <p>Você percebe que há uma <strong>divisão fundamental</strong> na comunidade científica:</p>
+                    
+                    <ul>
+                        <li><strong>Visão Tradicional:</strong> Forças agem diretamente através do vazio</li>
+                        <li><strong>Visão de Faraday:</strong> Existe um "meio" que transmite as forças</li>
+                    </ul>
+                    
+                    <div class="concept-highlight">
+                        💡 QUESTÃO CENTRAL: O espaço está realmente "vazio" ou existe algo nele que permite a transmissão de forças?
+                    </div>
+                    
+                    <div class="character-speech">
+                        <strong>Heaviside:</strong> "Há a teoria da ação a distância instantânea... e, por outro lado, há a teoria da propagação no tempo através e por meio de um agente intermediário."
+                    </div>
+                    
+                    <p>Esta diferença não é apenas técnica - ela representa <em>duas visões de mundo completamente diferentes</em>!</p>
+                </div>`,
+                options: [
+                    { text: "🔬 Investigar experimentalmente - começar com a Garrafa de Leyden", action: () => goToScene('leyden_intro'), knowledge: 5, historical: 10 },
+                    { text: "🔋 Investigar experimentalmente - começar com a Pilha de Volta", action: () => goToScene('volta_intro'), knowledge: 5, historical: 10 },
+                    { text: "🤔 Analisar o debate filosófico sobre ação à distância", action: () => goToScene('action_distance_debate'), historical: 20, field: 5 }
+                ]
+            },
+
+            leyden_field_test: {
+                text: `<div class="fade-in">
+                    <p>Você aproxima cuidadosamente diferentes objetos da Garrafa de Leyden carregada...</p>
+                    
+                    <div class="experiment-visual">
+                        <div class="electric-field"></div>
+                        <span class="spark-effect">⚡📎 ⚡🪙 ⚡🔧</span>
+                    </div>
+                    
+                    <p><strong>Suas observações fascinantes:</strong></p>
+                    <ul>
+                        <li>Um clipe de papel é <em>atraído</em> mesmo antes de tocar a garrafa</li>
+                        <li>Seus cabelos "ficam em pé" quando você se aproxima</li>
+                        <li>Pequenos pedaços de papel "dançam" ao redor da garrafa</li>
+                        <li>A força diminui gradualmente conforme você se afasta</li>
+                    </ul>
+                    
+                    <div class="character-speech">
+                        <strong>Sua reflexão:</strong> "Como esses objetos 'sabem' que a garrafa está ali? Algo deve estar agindo no espaço entre eles..."
+                    </div>
+                    
+                    <div class="concept-highlight">
+                        💡 INSIGHT CRUCIAL: A influência elétrica não termina abruptamente na superfície da garrafa - ela se estende gradualmente pelo espaço!
+                    </div>
+                    
+                    <p>Isso contradiz completamente a ideia de que a eletricidade está "contida" apenas no vidro. Há algo <strong>invisível mas real</strong> preenchendo o espaço ao redor!</p>
+                </div>`,
+                options: [
+                    { text: "🌐 Propor que existe um 'campo elétrico' no espaço", action: () => goToScene('field_concept'), field: 20, knowledge: 15 },
+                    { text: "🔬 Investigar como mapear essa influência invisível", action: () => goToScene('field_mapping'), field: 15, knowledge: 10 },
+                    { text: "🔋 Comparar com os efeitos da Pilha de Volta", action: () => goToScene('volta_intro'), knowledge: 10, field: 5 }
+                ]
+            },
+
+            field_hypothesis: {
+                text: `<div class="fade-in">
+                    <p>Você ousa fazer a pergunta que desafia o senso comum da época...</p>
+                    
+                    <div class="character-speech">
+                        <strong>Sua hipótese ousada:</strong> "E se o espaço ao redor de objetos carregados não estiver realmente 'vazio'? E se houver algo invisível - uma modificação do próprio espaço - que transmite as forças elétricas?"
+                    </div>
+                    
+                    <div class="experiment-visual">
+                        <div class="electric-field"></div>
+                        <span>🤔 ❓ 🌊 ❓ ⚡</span>
+                    </div>
+                    
+                    <p>Esta ideia vai contra tudo que os cientistas da época acreditam! A maioria pensa que:</p>
+                    <ul>
+                        <li>O espaço é completamente vazio</li>
+                        <li>As forças "saltam" diretamente de um objeto para outro</li>
+                        <li>Não há necessidade de explicar <em>como</em> isso acontece</li>
+                    </ul>
+                    
+                    <div class="historical-quote">
+                        <strong>Crítico da época:</strong> "Que tolice! O vácuo é vácuo - nada mais. As forças simplesmente agem à distância, como Newton mostrou com a gravidade."
+                    </div>
+                    
+                    <p>Mas você lembra das observações com a Garrafa de Leyden: a força <strong>varia gradualmente</strong> com a distância, como se algo invisível preenchesse o espaço...</p>
+                    
+                    <div class="concept-highlight">
+                        💡 QUESTÃO FUNDAMENTAL: Se não há nada no espaço, como as forças "sabem" a direção e intensidade corretas?
+                    </div>
+                </div>`,
+                options: [
+                    { text: "🔬 Buscar evidências experimentais para sua hipótese", action: () => goToScene('field_evidence'), field: 25, knowledge: 15 },
+                    { text: "📚 Estudar as ideias de Faraday sobre 'linhas de força'", action: () => goToScene('faraday_lines'), historical: 20, field: 15 },
+                    { text: "⚖️ Confrontar diretamente o debate sobre ação à distância", action: () => goToScene('action_distance_debate'), historical: 15, field: 10 }
+                ]
+            },
+
+            field_mapping: {
+                text: `<div class="fade-in">
+                    <p>Você decide mapear sistematicamente a "influência invisível" ao redor da Garrafa de Leyden...</p>
+                    
+                    <div class="experiment-visual">
+                        📍 ⚡ 📍<br>
+                        ⚡ 🍺 ⚡<br>
+                        📍 ⚡ 📍
+                    </div>
+                    
+                    <p>Usando pequenas cargas de teste, você descobre um <strong>padrão impressionante</strong>:</p>
+                    
+                    <ul>
+                        <li>A força é mais intensa próximo à garrafa</li>
+                        <li>Diminui suavemente conforme você se afasta</li>
+                        <li>Tem direção específica em cada ponto do espaço</li>
+                        <li>Forma um padrão radial simétrico</li>
+                    </ul>
+                    
+                    <div class="concept-highlight">
+                        💡 DESCOBERTA: Cada ponto no espaço tem uma "intensidade" e "direção" específicas - como se o próprio espaço tivesse propriedades!
+                    </div>
+                    
+                    <div class="character-speech">
+                        <strong>Sua conclusão:</strong> "Este padrão não pode ser coincidência. Deve haver uma estrutura real no espaço - algo que podemos chamar de 'campo elétrico' - que guia as forças elétricas!"
+                    </div>
+                    
+                    <p>Você percebe que está descobrindo algo revolucionário: <strong>o espaço não é vazio, mas tem estrutura e propriedades físicas!</strong></p>
+                </div>`,
+                options: [
+                    { text: "🌐 Formalizar o conceito de 'campo elétrico'", action: () => goToScene('field_concept'), field: 30, knowledge: 20 },
+                    { text: "🧲 Investigar se existe algo similar com magnetismo", action: () => goToScene('magnetic_field_discovery'), field: 20, knowledge: 15 },
+                    { text: "📖 Conectar com as ideias teóricas de Maxwell", action: () => goToScene('maxwell_connection'), historical: 25, field: 15 }
+                ]
+            },
+
+            field_evidence: {
+                text: `<div class="fade-in">
+                    <p>Você projeta experimentos específicos para testar a existência do "campo elétrico"...</p>
+                    
+                    <div class="experiment-visual">
+                        <div class="electric-field"></div>
+                        <span class="spark-effect">🔬⚡📊⚡🔬</span>
+                    </div>
+                    
+                    <p><strong>Evidência 1 - Energia Armazenada:</strong> Você percebe que é preciso <em>trabalho</em> para aproximar duas cargas. Onde essa energia fica armazenada quando as cargas estão em repouso?</p>
+                    
+                    <p><strong>Evidência 2 - Propagação Finita:</strong> Quando você move uma carga rapidamente, a influência sobre outras cargas distantes não muda instantaneamente - há um pequeno atraso!</p>
+                    
+                    <p><strong>Evidência 3 - Pressão do Campo:</strong> Placas carregadas parecem se "empurrar" mutuamente, como se houvesse pressão no espaço entre elas.</p>
+                    
+                    <div class="concept-highlight">
+                        💡 CONCLUSÃO REVOLUCIONÁRIA: O campo não é apenas uma ferramenta matemática - ele armazena energia real, exerce pressão real, e tem dinâmica própria!
+                    </div>
+                    
+                    <div class="historical-quote">
+                        <strong>Sua declaração ousada:</strong> "O campo elétrico é tão real quanto qualquer objeto material. Na verdade, pode ser ainda mais fundamental!"
+                    </div>
+                </div>`,
+                options: [
+                    { text: "⚡ Demonstrar que campos podem transportar energia", action: () => goToScene('field_energy'), field: 25, knowledge: 20 },
+                    { text: "🌊 Especular sobre campos como ondas no espaço", action: () => goToScene('field_waves'), field: 30, knowledge: 25 },
+                    { text: "🎯 Integrar todas as descobertas em uma teoria unificada", action: () => goToScene('final_synthesis'), field: 35, knowledge: 30, historical: 20 }
+                ]
+            },
+
+            magnetic_field_discovery: {
+                text: `<div class="fade-in">
+                    <p>Intrigado pela estrutura do campo elétrico, você investiga se existe algo similar com magnetismo...</p>
+                    
+                    <div class="experiment-visual">
+                        🧲 ➡️ 🧭 ⬅️ 🧲<br>
+                        ⬇️ &nbsp;&nbsp;&nbsp; ⚡ &nbsp;&nbsp;&nbsp; ⬆️<br>
+                        🧲 ⬅️ 🧭 ➡️ 🧲
+                    </div>
+                    
+                    <p>Espalhando pequenas bússolas ao redor de um ímã, você descobre algo fascinante: as agulhas formam <strong>curvas suaves e contínuas</strong> - como se seguissem "trilhas" invisíveis no espaço!</p>
+                    
+                    <p>Quando você aproxima uma corrente elétrica (da Pilha de Volta), as bússolas formam <strong>círculos perfeitos</strong> ao redor do fio. O padrão é completamente diferente, mas igualmente estruturado!</p>
+                    
+                    <div class="concept-highlight">
+                        💡 PARALELO PERFEITO: Assim como cargas elétricas criam campos elétricos, correntes e ímãs criam "campos magnéticos"!
+                    </div>
+                    
+                    <div class="character-speech">
+                        <strong>Sua realização:</strong> "Não são apenas eletricidade OU magnetismo - são dois aspectos do mesmo fenômeno fundamental! O espaço pode ser estruturado de múltiplas maneiras simultâneas!"
+                    </div>
+                    
+                    <p>A conexão torna-se clara: <strong>eletricidade em movimento cria magnetismo</strong>, e você suspeita que o contrário também deve ser verdade...</p>
+                </div>`,
+                options: [
+                    { text: "🔗 Explorar a conexão profunda entre eletricidade e magnetismo", action: () => goToScene('field_concept'), field: 30, knowledge: 25 },
+                    { text: "🌊 Propor que ambos os campos podem formar ondas", action: () => goToScene('field_waves'), field: 35, knowledge: 30 },
+                    { text: "📚 Conectar com as equações de Maxwell", action: () => goToScene('final_synthesis'), historical: 30, field: 25 }
+                ]
+            },
+
+            final_satisfaction: {
+                text: `<div class="fade-in">
+                    <p><strong>🌟 JORNADA COMPLETA!</strong></p>
+                    
+                    <div class="experiment-visual">
+                        <div class="electric-field"></div>
+                        <span class="spark-effect">🎓⚡🧠⚡🎓</span>
+                    </div>
+                    
+                    <p>Você vivenciou uma verdadeira aventura científica, seguindo os passos dos grandes pioneiros da física. Desde os experimentos simples com garrafas e pilhas até os conceitos mais profundos sobre a natureza da realidade.</p>
+                    
+                    <div class="character-speech">
+                        <strong>Mensagem final:</strong> "A ciência é uma aventura contínua de descoberta. Cada experimento, cada pergunta, cada conexão nos aproxima mais da compreensão do universo magnífico em que vivemos!"
+                    </div>
+                    
+                    <div class="concept-highlight">
+                        💫 Lembre-se: Os campos eletromagnéticos que você investigou estão ao seu redor neste exato momento - nas ondas de rádio, na luz que ilumina sua tela, nos circuitos eletrônicos... A ciência está viva e presente em cada aspecto de nossa existência!
+                    </div>
+                    
+                    <p><strong>Obrigado por participar desta aventura científica!</strong></p>
+                    
+                    <p>Continue questionando, experimentando e descobrindo! 🔬⚡🌟</p>
+                </div>`,
+                options: [
+                    { text: "🔄 Começar uma nova aventura científica", action: () => restartGame() }
+                ]
+            }
+            
+        };
+
+        // Funções do jogo
+        function updateStats() {
+            document.getElementById('knowledge').textContent = `${gameState.knowledge}/100`;
+            document.getElementById('field-understanding').textContent = `${gameState.fieldUnderstanding}/100`;
+            document.getElementById('historical-connections').textContent = `${gameState.historicalConnections}/100`;
+            
+            document.getElementById('knowledge-bar').style.width = `${Math.min(gameState.knowledge, 100)}%`;
+            document.getElementById('field-bar').style.width = `${Math.min(gameState.fieldUnderstanding, 100)}%`;
+            document.getElementById('historical-bar').style.width = `${Math.min(gameState.historicalConnections, 100)}%`;
+        }
+
+        function displayScene(sceneId) {
+            const scene = scenes[sceneId];
+            if (!scene) return;
+
+            // Mostrar texto da cena
+            document.getElementById('story-text').innerHTML = scene.text;
+            
+            // Limpar opções anteriores
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            // Criar botões de opção
+            scene.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-button fade-in';
+                button.style.animationDelay = `${index * 0.1}s`;
+                button.innerHTML = option.text;
+                button.onclick = () => {
+                    // Aplicar mudanças nos stats
+                    if (option.knowledge) gameState.knowledge += option.knowledge;
+                    if (option.field) gameState.fieldUnderstanding += option.field;
+                    if (option.historical) gameState.historicalConnections += option.historical;
+                    
+                    // Registrar escolha
+                    gameState.choices.push({
+                        scene: sceneId,
+                        choice: option.text
+                    });
+                    
+                    updateStats();
+                    
+                    // Executar ação
+                    if (typeof option.action === 'function') {
+                        option.action();
+                    }
+                };
+                optionsContainer.appendChild(button);
+            });
+
+            // Mostrar botão de restart se o jogo acabou
+            const isEndScene = scene.options.length === 0 || scene.options.every(opt => opt.action.toString().includes('restartGame'));
+            document.getElementById('restart-button').style.display = isEndScene ? 'block' : 'none';
+        }
+
+        function goToScene(sceneId) {
+            gameState.currentScene = sceneId;
+            displayScene(sceneId);
+        }
+
+        function restartGame() {
+            gameState = {
+                currentScene: 'intro',
+                knowledge: 0,
+                fieldUnderstanding: 0,
+                historicalConnections: 0,
+                experimentsCompleted: [],
+                concepts: new Set(),
+                choices: []
+            };
+            updateStats();
+            displayScene('intro');
+            document.getElementById('restart-button').style.display = 'none';
+        }
+
+        // Inicializar o jogo
+        window.addEventListener('load', () => {
+            updateStats();
+            displayScene('intro');
+        });
+    </script>
+</body>
+</html>
